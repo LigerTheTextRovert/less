@@ -22,6 +22,16 @@ const withLauncherManifest: ConfigPlugin = (config) => {
       });
     }
 
+    // Declare PACKAGE_USAGE_STATS for Phase 2 Usage Access queries
+    const hasUsageStats = manifest["uses-permission"].some(
+      (entry) => entry.$?.["android:name"] === "android.permission.PACKAGE_USAGE_STATS",
+    );
+    if (!hasUsageStats) {
+      manifest["uses-permission"].push({
+        $: { "android:name": "android.permission.PACKAGE_USAGE_STATS" },
+      });
+    }
+
     // Add HOME + DEFAULT intent filter to MainActivity
     const application = manifest.application?.[0];
     const mainActivity = application?.activity?.find(
