@@ -10,6 +10,7 @@ expo-env.d.ts
 # Native build output (generated via prebuild / run:android)
 /android
 /ios
+modules/*/android/build/
 
 # Debug / logs
 npm-debug.*
