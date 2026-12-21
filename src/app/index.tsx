@@ -1,6 +1,13 @@
 import { Link } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GearIcon } from "@/components/GearIcon";
 import { launcherClient } from "@/features/launcher/launcherClient";
@@ -123,11 +130,13 @@ export default function HomeScreen() {
         ) : null}
       </View>
 
-      <View
-        style={[
-          styles.favorites,
+      <ScrollView
+        style={styles.favoritesScroll}
+        contentContainerStyle={[
+          styles.favoritesContent,
           { alignItems: textAlignment === "center" ? "center" : "stretch" },
         ]}
+        showsVerticalScrollIndicator={false}
       >
         {orderedFavorites.length === 0 ? (
           <>
@@ -190,9 +199,17 @@ export default function HomeScreen() {
             );
           })
         )}
-      </View>
+      </ScrollView>
 
-      <View style={[styles.footer, { borderTopColor: colors.border }]}>
+      <View
+        style={[
+          styles.footer,
+          {
+            borderTopColor: colors.border,
+            backgroundColor: colors.background,
+          },
+        ]}
+      >
         <View style={styles.footerLinks}>
           <Link href="/apps" asChild>
             <Pressable style={styles.navButton} accessibilityRole="button">
@@ -242,11 +259,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.xl,
-    justifyContent: "space-between",
+    paddingTop: spacing.md,
+    paddingBottom: spacing.md,
   },
   header: {
-    marginTop: spacing.xl,
+    marginTop: spacing.sm,
+    paddingBottom: spacing.md,
   },
   clock: {
     ...typography.clock,
@@ -259,9 +277,13 @@ const styles = StyleSheet.create({
     ...typography.caption,
     marginTop: 2,
   },
-  favorites: {
+  favoritesScroll: {
     flex: 1,
+  },
+  favoritesContent: {
+    flexGrow: 1,
     justifyContent: "center",
+    paddingVertical: spacing.sm,
     gap: spacing.xs,
   },
   favoriteItem: {
@@ -297,7 +319,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     borderTopWidth: StyleSheet.hairlineWidth,
-    paddingTop: spacing.md,
+    paddingTop: spacing.sm,
+    marginTop: spacing.xs,
   },
   footerLinks: {
     flexDirection: "row",
