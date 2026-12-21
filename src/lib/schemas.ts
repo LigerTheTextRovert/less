@@ -1,10 +1,16 @@
 import { z } from "zod";
 
+export const ThemeIdSchema = z.enum(["dark", "natural", "editorial", "deep"]);
+export type ThemeId = z.infer<typeof ThemeIdSchema>;
+
 export const DisplayPreferencesSchema = z.object({
   use24HourClock: z.boolean().default(true),
   showDate: z.boolean().default(true),
+  showJalaliDate: z.boolean().default(true),
+  hideStatusBar: z.boolean().default(false),
   textAlignment: z.enum(["left", "center"]).default("left"),
   sortFavoritesAlphabetically: z.boolean().default(false),
+  theme: ThemeIdSchema.default("dark"),
 });
 
 export type DisplayPreferences = z.infer<typeof DisplayPreferencesSchema>;
