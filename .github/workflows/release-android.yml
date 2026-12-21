@@ -64,6 +64,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          printf '\n' >> android/gradle.properties
           cat <<EOF >> android/gradle.properties
           LESS_RELEASE_STORE_FILE=release.keystore
           LESS_RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD
