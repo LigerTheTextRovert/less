@@ -8,11 +8,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: "portrait",
   userInterfaceStyle: "dark",
   scheme: "less",
+  icon: "./public/icon.png",
   android: {
     package: "app.less.launcher",
     versionCode: 1,
     adaptiveIcon: {
-      backgroundColor: "#0A0A0A",
+      foregroundImage: "./public/icon.png",
+      backgroundColor: "#252421",
     },
     softwareKeyboardLayoutMode: "resize",
   },
