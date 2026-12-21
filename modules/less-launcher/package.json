@@ -1,0 +1,8 @@
+{
+  "name": "less-launcher",
+  "version": "0.1.0",
+  "description": "Local Expo native module for Android Home launcher functionality in Less",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true
+}

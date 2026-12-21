@@ -22,8 +22,14 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
     CREATE TABLE IF NOT EXISTS favorites (
       package_name TEXT PRIMARY KEY NOT NULL,
       label TEXT NOT NULL,
+      custom_label TEXT,
       position INTEGER NOT NULL,
       added_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS hidden_apps (
+      package_name TEXT PRIMARY KEY NOT NULL,
+      hidden_at INTEGER NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS preferences (

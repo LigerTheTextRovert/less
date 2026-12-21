@@ -1,28 +1,42 @@
+import { LessLauncherNative } from "../../../modules/less-launcher";
 import type { InstalledApp, LauncherModuleContract } from "./types";
 
-/**
- * Placeholder launcher client for Phase 0.
- *
- * In Phase 1 this will delegate directly to the local Kotlin Expo module
- * at `modules/less-launcher`. Keeping the typed boundary here lets UI and
- * tests develop against the final contract before the native build runs.
- */
-class StubLauncherClient implements LauncherModuleContract {
+class NativeLauncherClient implements LauncherModuleContract {
   async getInstalledApps(): Promise<InstalledApp[]> {
-    return [];
+    if (!LessLauncherNative) return [];
+    return LessLauncherNative.getInstalledApps();
   }
 
-  async launchApp(_packageName: string): Promise<boolean> {
-    return false;
+  async launchApp(packageName: string): Promise<boolean> {
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.launchApp(packageName);
   }
 
   async isDefaultLauncher(): Promise<boolean> {
-    return false;
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.isDefaultLauncher();
   }
 
-  async requestDefaultLauncher(): Promise<void> {
-    // Wired to RoleManager.ROLE_HOME in Phase 1.
+  async requestDefaultLauncher(): Promise<boolean> {
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.requestDefaultLauncher();
+  }
+
+  async openAppInfo(packageName: string): Promise<boolean> {
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.openAppInfo(packageName);
+  }
+
+  async openClock(): Promise<boolean> {
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.openClock();
+  }
+
+  async openCalendar(): Promise<boolean> {
+    if (!LessLauncherNative) return false;
+    return LessLauncherNative.openCalendar();
   }
 }
 
-export const launcherClient: LauncherModuleContract = new StubLauncherClient();
+export const launcherClient: LauncherModuleContract = new NativeLauncherClient();
+export const isNativeLauncherAvailable = LessLauncherNative !== null;
