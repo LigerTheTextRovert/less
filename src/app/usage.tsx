@@ -140,21 +140,7 @@ export default function UsageScreen() {
       >
         {RANGES.map((item) => {
           const isActive = item.id === range;
-          const renderItem = useCallback(
-    ({ item }: { item: UsageEntry }) => <UsageRow item={item} colors={colors} />,
-    [colors],
-  );
-
-  const getItemLayout = useCallback(
-    (_: ArrayLike<UsageEntry> | null | undefined, index: number) => ({
-      length: USAGE_ROW_HEIGHT,
-      offset: USAGE_ROW_HEIGHT * index,
-      index,
-    }),
-    [],
-  );
-
-  return (
+          return (
             <Pressable
               key={item.id}
               style={[
@@ -279,21 +265,7 @@ export default function UsageScreen() {
                               item.totalTimeInForegroundMs / maxEntryMs,
                             )
                           : 0;
-                      const renderItem = useCallback(
-    ({ item }: { item: UsageEntry }) => <UsageRow item={item} colors={colors} />,
-    [colors],
-  );
-
-  const getItemLayout = useCallback(
-    (_: ArrayLike<UsageEntry> | null | undefined, index: number) => ({
-      length: USAGE_ROW_HEIGHT,
-      offset: USAGE_ROW_HEIGHT * index,
-      index,
-    }),
-    [],
-  );
-
-  return (
+                      return (
                         <View key={item.packageName} style={styles.barRow}>
                           <View style={styles.barHeader}>
                             <Text
